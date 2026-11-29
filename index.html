@@ -367,7 +367,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .guide-row-ico{font-size:13px;flex-shrink:0;margin-top:1px;}
 .guide-tag{display:inline-block;background:rgba(99,71,176,.15);color:var(--purple);border-radius:4px;padding:1px 6px;font-size:10px;font-weight:600;margin-right:4px;}
 
-/* VALIDACIÓN SUAVE */
+/* AVISO SUAVE */
 .val-warn{display:none;background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.3);border-radius:var(--radius-sm);padding:8px 12px;font-size:11px;color:var(--gold);line-height:1.6;margin-top:6px;}
 
 
@@ -424,6 +424,27 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .qhab-bloq .qtick,.qhab-bloq .qapl{opacity:.45;pointer-events:none;}
 .qnota-sit{display:flex;gap:6px;margin:-2px 0 10px;}
 .qnota-sit .fi{flex:1;font-size:14px;padding:9px 12px;}
+/* v4: situacionales con dos botones, hoja de 3 toques y lista de Patrones */
+.qhab.sit{flex-direction:column;align-items:stretch;gap:10px;}
+.qsit-bts{display:flex;gap:8px;}
+.qsit-bts .qapl{flex:1;text-align:center;padding:11px 8px;}
+.qapl.no{border-color:var(--danger);color:var(--danger);}
+.qh-hoy{font-size:12px;color:var(--dim);margin-top:2px;}
+.qhab .qnota-sit{margin:0;flex-wrap:wrap;}
+.qsit-ok{flex:1;font-size:12px;color:var(--muted);align-self:center;min-width:120px;}
+.p3-hab{font-size:13px;color:var(--dim);margin:-12px 0 4px;word-break:break-word;}
+.mas-nota{font-size:11px;color:var(--dim);padding:2px 14px 8px;line-height:1.4;}
+.preg{border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:8px;background:var(--surface);}
+.preg .f{font-size:11px;color:var(--dim);font-family:'DM Mono',monospace;word-break:break-word;}
+.preg .c{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.preg .c span{font-size:11px;padding:2px 8px;border-radius:10px;border:1px solid var(--border);color:var(--muted);}
+.preg .n{font-size:13px;margin-top:6px;word-break:break-word;}
+.pres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px;}
+.pres span{display:block;font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;}
+details.pat-ant{margin-top:18px;border-top:1px solid var(--border);padding-top:12px;}
+details.pat-ant>summary{cursor:pointer;font-size:13px;color:var(--muted);padding:6px 0;}
+.lnk2{background:none;border:none;color:var(--blue);font-size:12px;text-decoration:underline;cursor:pointer;padding:10px 0;font-family:inherit;display:block;}
+@media(max-width:768px){.modal-ov.hoja{align-items:flex-end;}.modal-ov.hoja .modal{width:100%;max-width:100vw;border-radius:var(--radius) var(--radius) 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));}}
 .qvacio{font-size:13px;color:var(--dim);padding:6px 0 2px;line-height:1.5;}
 
 /* ETAPA DE UN HÁBITO: un toque (v3) */
@@ -480,6 +501,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
       <div class="nav-item" data-sec="metas" onclick="go('metas')"><span class="nav-icon">◎</span>Metas</div>
       <div class="nav-item" data-sec="diario" onclick="go('diario')"><span class="nav-icon">✦</span>Diario completo</div>
       <div class="nav-item" data-sec="biblioteca" onclick="go('biblioteca')"><span class="nav-icon">▣</span>Biblioteca</div>
+      <div class="nav-item" onclick="exportDiario()"><span class="nav-icon">↓</span>Exportar (avanzado)</div>
+      <div class="mas-nota">Para el análisis no hace falta exportar: pídelo en tu oficina personal</div>
     </div>
   </div>
 </div>
@@ -495,6 +518,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
   <button data-sec="metas" onclick="go('metas')"><span class="bi">◎</span>Metas</button>
   <button data-sec="diario" onclick="go('diario')"><span class="bi">✦</span>Diario completo</button>
   <button data-sec="biblioteca" onclick="go('biblioteca')"><span class="bi">▣</span>Biblioteca</button>
+  <button onclick="document.getElementById('bmas').classList.remove('open');exportDiario()"><span class="bi">↓</span>Exportar (avanzado)</button>
+  <div class="mas-nota">Para el análisis no hace falta exportar: pídelo en tu oficina personal</div>
 </div>
 
 <div class="main">
@@ -625,7 +650,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 <div class="section" id="s-diario">
   <div class="page-header">
     <div class="page-title">Diario <span>Mental</span></div>
-    <div class="page-desc">Reflexión diaria · Etiquetas · Exportable por período y contexto</div>
+    <div class="page-desc">Reflexión diaria · Etiquetas</div>
   </div>
   <div class="guide-panel">
     <div class="guide-panel-hdr" onclick="toggleGuide('g-diario')">
@@ -639,7 +664,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
       <div class="guide-row"><span class="guide-row-ico">⚡</span><span><span class="guide-tag">Cómo actué</span>Lo que hiciste. Honesto, sin justificar.</span></div>
       <div class="guide-row"><span class="guide-row-ico">🔍</span><span><span class="guide-tag">¿Fue correcto?</span>No es juicio moral — es evaluación. ¿Tu acción estuvo alineada con quien quieres ser?</span></div>
       <div class="guide-row"><span class="guide-row-ico">🔄</span><span><span class="guide-tag">Haría diferente</span>El aprendizaje práctico. Si no cambiarías nada, también es válido escribirlo.</span></div>
-      <div class="guide-row"><span class="guide-row-ico">🏷</span><span><span class="guide-tag">Etiqueta</span>Agrupa por contexto (trabajo, relación, familia). Permite exportar y analizar un solo contexto.</span></div>
+      <div class="guide-row"><span class="guide-row-ico">🏷</span><span><span class="guide-tag">Etiqueta</span>Agrupa por contexto (trabajo, relación, familia). Permite revisar un solo contexto.</span></div>
       <div class="guide-row" style="margin-top:10px;border-top:1px solid var(--border);padding-top:12px"><span class="guide-row-ico">↔️</span><span><span class="guide-tag">¿Diario o Patrones?</span>Diario: ya sabes (o no te importa todavía saber) el disparador — necesitas espacio para sentir, pensar y reafirmar cómo quieres responder. Patrones: no sabes el disparador exacto, o quieres confirmarlo con evidencia cruzada de varias instancias.</span></div>
     </div>
   </div>
@@ -648,7 +673,6 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
       <div class="card-title">Entrada de hoy</div>
       <div style="display:flex;gap:6px">
         <button class="btn btn-g btn-sm" onclick="openM('mGestEtiquetas')">🏷 Etiquetas</button>
-        <button class="btn btn-g btn-sm" onclick="exportDiario()">↓ Exportar a Claude</button>
       </div>
     </div>
     <div class="frow" style="margin-bottom:14px">
@@ -759,8 +783,12 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 <div class="section" id="s-patrones">
   <div class="page-header">
     <div class="page-title">Detector de <span>Patrones</span></div>
-    <div class="page-desc">Agrupa observaciones en bloques · Exporta por bloque a Claude · Importa el análisis</div>
+    <div class="page-desc">Lo que registraste al tocar «No lo apliqué»: dónde, cómo estabas y qué lo disparó</div>
   </div>
+  <div id="pat-reg"></div>
+  <!-- v4: las observaciones de 5 preguntas quedan plegadas y de solo lectura (no se borran ni se migran) -->
+  <details class="pat-ant" id="pat-ant">
+    <summary>Observaciones antiguas (5 preguntas) <span id="pat-ant-n"></span> · solo lectura</summary>
   <div class="guide-panel">
     <div class="guide-panel-hdr" onclick="toggleGuide('g-patrones')">
       <span class="guide-panel-title">💡 ¿Cómo detectar un patrón paso a paso?</span>
@@ -776,6 +804,11 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
       <div class="guide-row" style="margin-top:10px;border-top:1px solid var(--border);padding-top:12px"><span class="guide-row-ico">↔️</span><span><span class="guide-tag">¿Diario o Patrones?</span>Patrones: no sabes el disparador exacto, o quieres confirmarlo con evidencia cruzada de varias instancias. Diario: ya sabes (o no te importa todavía saber) el disparador — necesitas espacio para sentir, pensar y reafirmar cómo quieres responder.</span></div>
     </div>
   </div>
+    <div id="pat-list"></div>
+    <div id="pat-detalle-full" class="album-detalle-full"></div>
+  </details>
+  <button class="lnk2" onclick="toggleFormLargo()">Registrar con el formulario largo (5 preguntas)</button>
+  <div id="pat-largo" style="display:none">
   <!-- Gestión de bloques -->
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
     <div class="card-title">Bloques de observación</div>
@@ -822,9 +855,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
       <button class="btn btn-p" onclick="savePatron()">Guardar observación</button>
     </div>
   </div>
-  <div class="divider"></div>
-  <div id="pat-list"></div>
-  <div id="pat-detalle-full" class="album-detalle-full"></div>
+  </div><!-- pat-largo -->
 </div>
 
 </div><!-- end main -->
@@ -1359,6 +1390,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 <div class="modal-ov" id="mExpDiario">
 <div class="modal">
   <div class="modal-hdr"><div class="modal-title">Exportar Diario Mental</div><button class="modal-close" onclick="closeM('mExpDiario')">✕</button></div>
+  <div style="font-size:12px;color:var(--gold);margin-bottom:10px;line-height:1.5">Opción avanzada. Para el análisis no hace falta exportar: pídelo en tu oficina personal.</div>
   <div style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.6">Se exporta el Diario completo (todas las etiquetas). Elige el período.</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">
     <button class="btn btn-g btn-sm" onclick="setPeriodoExpDiario('mes')">Mensual</button>
@@ -1471,13 +1503,30 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 <div class="modal" style="width:460px">
   <div class="modal-hdr"><div class="modal-title">Conectar con Drive</div><button class="modal-close" onclick="closeM('mCfgUrl')">✕</button></div>
   <div style="font-size:13px;color:var(--dim);line-height:1.6;margin-bottom:12px">Lo más fácil: abre en este equipo el enlace de configuración que te dio la oficina. También puedes pegar aquí la dirección de tu Apps Script (termina en <b>/exec</b>). Se guarda solo en este equipo.</div>
-  <input class="fi" id="cfg-url-input" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
-  <div id="cfg-url-err" style="display:none;color:var(--danger);font-size:12px;margin-top:6px">La dirección debe empezar con https://script.google.com/macros/s/ y terminar en /exec</div>
+  <input class="fi" id="cfg-url-input" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Dirección del Apps Script (termina en /exec)">
+  <div id="cfg-url-err" style="display:none;color:var(--danger);font-size:12px;margin-top:6px">La dirección debe ser la del Apps Script de Google (script.google.com) y terminar en /exec</div>
   <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-p" onclick="confirmarConfigURL()">Conectar</button><button class="btn btn-g" onclick="closeM('mCfgUrl')">Cancelar</button></div>
 </div>
 </div>
 
 <!-- Límite suave de 2 en consolidación (v3): avisa y sugiere, no bloquea -->
+<!-- v4: hoja de 3 toques al tocar «No lo apliqué» (todo opcional) -->
+<div class="modal-ov hoja" id="mPat3">
+<div class="modal" style="width:460px">
+  <div class="modal-hdr"><div class="modal-title">¿Qué pasó?</div><button class="modal-close" onclick="omitirP3()">✕</button></div>
+  <div class="p3-hab" id="p3-hab"></div>
+  <div class="qsub">Dónde <span>(opcional)</span></div><div class="qchips" id="p3-lugar"></div>
+  <div class="qsub">Cómo estabas</div><div class="qchips" id="p3-estado"></div>
+  <div class="qsub">Qué lo disparó</div><div class="qchips" id="p3-disparador"></div>
+  <div class="qsub">Una línea <span>(opcional)</span></div>
+  <input class="fi" id="p3-nota" maxlength="140" placeholder="Lo que quieras recordar…" autocomplete="off" enterkeyhint="done" onkeydown="if(event.key==='Enter')guardarP3()">
+  <div style="display:flex;gap:10px;margin-top:16px">
+    <button class="btn btn-p" style="flex:1" onclick="guardarP3()">Guardar</button>
+    <button class="btn btn-g" style="flex:1" onclick="omitirP3()">Omitir</button>
+  </div>
+</div>
+</div>
+
 <div class="modal-ov" id="mLimite">
 <div class="modal" style="width:460px">
   <div class="modal-hdr"><div class="modal-title">De 2 en 2</div><button class="modal-close" onclick="closeM('mLimite')">✕</button></div>
@@ -1505,7 +1554,7 @@ let fHabF = 'todos', fMetF = 'todas', fLibF = 'todos';
 // enlace .../#gas=<url codificada> (el fragmento no viaja al servidor) o
 // pegándola en «Conectar con Drive», y queda en localStorage.
 // ─────────────────────────────────────────────
-const APP_VERSION = 'v3';          // igual que VERSION en sw.js (interno, para el caché)
+const APP_VERSION = 'v4';          // igual que VERSION en sw.js (interno, para el caché)
 const APP_FECHA   = '29-nov-2026'; // lo que ve él: cambiar a la fecha de cada publicación
 const SK_URL='dp_gas_url', SK_NOMBRE='dp_nombre';
 const LS_KEY='lm_dp_v3', LS_BASE='dp_base', LS_PEND='dp_pend', LS_ULT='dp_ultima_sync';
@@ -1647,13 +1696,28 @@ function fusionarCol(c, L, R, B, borr) {
   return AL_INICIO[c] ? nuevos.concat(out) : out.concat(nuevos);
 }
 
+// Registros de un hábito (v4), elemento por elemento con clave ts: lo agregado en
+// cualquiera de los dos equipos se conserva; lo quitado en un lado (estaba en la base)
+// se quita; lo editado en un lado manda.
+const claveReg = r => (r && r.ts != null) ? 't' + r.ts : 'f' + ((r && r.fecha) || '') + '|' + ((r && r.nota) || '');
+function fusionarRegistros(l, r, b) {
+  const mapa = a => new Map((Array.isArray(a) ? a : []).filter(Boolean).map(x => [claveReg(x), x]));
+  const mL = mapa(l), mR = mapa(r), mB = mapa(b), out = [];
+  new Set([...mL.keys(), ...mR.keys()]).forEach(k => {
+    const xl = mL.get(k), xr = mR.get(k), xb = mB.get(k);
+    if (xl && xr) out.push(igual(xl, xb) ? xr : xl);
+    else { const x = xl || xr; if (!xb || !igual(x, xb)) out.push(x); }
+  });
+  return out.sort((a, c) => (a.ts || 0) - (c.ts || 0));
+}
+
 // Combinación de tres vías de un hábito editado en los dos equipos: cada campo manda
 // donde cambió; el historial se combina por fecha (una marca o un desmarque hecho en
 // cualquiera de los dos lados se respeta). La racha se recalcula con el historial unido.
 function fusionarHabito(l, r, b) {
   const out = {};
   new Set([...Object.keys(l), ...Object.keys(r)]).forEach(k => {
-    if (k === 'historial' || k === 'racha' || k === 'rachaMax') return;
+    if (k === 'historial' || k === 'racha' || k === 'rachaMax' || k === 'registros') return;
     const v = igual(l[k], b[k]) ? r[k] : l[k];
     if (v !== undefined) out[k] = v;
   });
@@ -1664,6 +1728,7 @@ function fusionarHabito(l, r, b) {
     if (v !== undefined) h[d] = v;
   });
   out.historial = h;
+  if (l.registros || r.registros) out.registros = fusionarRegistros(l.registros, r.registros, b.registros);
   out.racha = calcRacha(out);
   out.rachaMax = Math.max(l.rachaMax || 0, r.rachaMax || 0, out.racha);
   return out;
@@ -1691,12 +1756,15 @@ function fusionar(L, R, B) {
   L = normalizar(L); R = normalizar(R); B = B ? normalizar(B) : null;
   const out = {};
   new Set([...Object.keys(L), ...Object.keys(R)]).forEach(k => {
-    if (k === '_savedAt' || k === '_borrados' || COLS.includes(k)) return;
+    if (k === '_savedAt' || k === '_borrados' || k === '_migraciones' || COLS.includes(k)) return;
     const v = !B ? ((k in R) ? R[k] : L[k]) : (igual(L[k], B[k]) ? R[k] : L[k]);
     if (v !== undefined) out[k] = v;
   });
   const borr = new Set([].concat(L._borrados || [], R._borrados || []));
   if (borr.size) out._borrados = [...borr].slice(-300);
+  // Migraciones ya hechas en cualquier equipo (v4): se unen, así ninguna se repite.
+  const mig = new Set([].concat(L._migraciones || [], R._migraciones || []));
+  if (mig.size) out._migraciones = [...mig];
   COLS.forEach(c => { out[c] = fusionarCol(c, L[c], R[c], B && B[c], borr); });
   out.diario = unirDiasRepetidos(out.diario).sort((a,b) => String((b&&b.fecha)||'').localeCompare(String((a&&a.fecha)||'')));
   return out;
@@ -1750,6 +1818,7 @@ async function syncUnaVez() {
     marcarPend(edSeq !== seq);
     setSyncState('synced', (subir ? 'Guardado en Drive ' : 'Drive al día ') + horaCorta());
     if (cambioAqui) renderActivo();
+    migrarV4Etapas();
     return true;
   } catch(e) {
     tipo = e.tipo || 'red';
@@ -1768,6 +1837,42 @@ function sincronizar() {
   if (enCurso) { otraVez = true; return enCurso; }
   enCurso = (async () => { let ok = false; try { do { otraVez = false; ok = await syncUnaVez(); } while (otraVez); } finally { enCurso = null; } return ok; })();
   return enCurso;
+}
+// ─── Migración única v4: etapas de tres hábitos ───
+// El repositorio es público: los ids no van en claro, se compara el SHA-256 del id.
+// Corre solo después de una lectura correcta de Drive (así ve la bandera si otro equipo
+// ya la hizo), una sola vez (bandera D._migraciones, que se sincroniza) y es idempotente.
+// El cambio queda en h.frecuencia, distinto de la base: la combinación campo por campo lo
+// propaga y un equipo con datos viejos (sin tocar ese campo) no lo revierte.
+const MIG_V4_ETAPAS = {
+  '2e07974651750ef0dbf05a8576d37045442c52b644c6a02becf0ffc9a15005dd': 'arraigado',
+  '2c22b30193f99f4b645775241235570a877c8080d5437077cc653af3da024713': 'arraigado',
+  '358042f107c4d983a0009110b898e05b2af784587b5faac2bd3a5fc2dce24099': 'situacional'
+};
+let migrandoV4 = false;
+async function sha256Hex(t) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+async function migrarV4Etapas() {
+  const hecha = () => Array.isArray(D._migraciones) && D._migraciones.includes('v4_etapas');
+  if (migrandoV4 || hecha() || !(window.crypto && crypto.subtle)) return;
+  migrandoV4 = true;
+  try {
+    const ids = (D.habitos || []).filter(h => h && h.id).map(h => String(h.id));
+    const hashes = new Map();
+    for (const id of ids) hashes.set(id, await sha256Hex(id));
+    if (hecha()) return;                       // otra lectura de Drive la trajo mientras tanto
+    let n = 0;
+    (D.habitos || []).forEach(h => {
+      const dest = h && h.id && MIG_V4_ETAPAS[hashes.get(String(h.id))];
+      if (dest && etapaDe(h) !== dest) { h.frecuencia = dest; n++; }
+    });
+    D._migraciones = (Array.isArray(D._migraciones) ? D._migraciones : []).concat('v4_etapas');
+    save(); renderActivo();
+    if (n) console.info('[migración v4] etapas actualizadas:', n);
+  } catch (e) { console.warn('[migración v4]', e); }
+  finally { migrandoV4 = false; }
 }
 const driveLoad = () => sincronizar();
 const driveSave = () => sincronizar();
@@ -1960,21 +2065,27 @@ function rHoyHabitos() {
     </div>`;
   }).join('') : '<div class="qvacio">No tienes hábitos en consolidación. Crea uno o pásalo a consolidación desde Hábitos.</div>';
   document.getElementById('q-sit-wrap').style.display = sits.length ? 'block' : 'none';
+  // Mientras se escribe la nota de un registro, no se redibuja (se perdería lo escrito).
+  const act = document.activeElement;
+  if (act && act.id && act.id.indexOf('sitn-') === 0) return;
   contS.innerHTML = sits.map(h => {
     if (!h.historial || typeof h.historial !== 'object') h.historial = {};
-    const hecho = isDone(h, hs);
-    const a = aciertos(h);
-    const reg = h.historial[hs];
-    const nota = (reg && typeof reg === 'object' && reg.nota) || '';
-    const sub = [h.senal ? '🔔 ' + escH(h.senal) : '', hecho && nota ? '📝 ' + escH(nota) : ''].filter(Boolean).join(' · ');
-    const filaNota = hecho && (sitNotaAbierta === h.id) ? `<div class="qnota-sit">
-      <input class="fi" id="sitn-${h.id}" maxlength="140" placeholder="Nota de una línea (opcional)" value="${escH(nota)}" enterkeyhint="done" autocomplete="off" onkeydown="if(event.key==='Enter')guardarNotaAcierto('${h.id}')">
-      <button class="btn btn-p btn-sm" onclick="guardarNotaAcierto('${h.id}')">Guardar</button></div>`
-      : (hecho && !nota ? `<div class="qnota-sit"><button class="btn btn-g btn-sm" onclick="sitNotaAbierta='${h.id}';rHoy();document.getElementById('sitn-${h.id}')?.focus()">+ Nota (opcional)</button></div>` : '');
-    return `<div class="qhab${hecho ? ' hecho' : ''}${bloq}">
-      <div class="qh-info"><div class="qh-nom">${escH(h.nombre)}</div>${sub ? `<div class="qh-sub">${sub}</div>` : ''}<div class="qh-cnt">✓ ${a.total} ${a.total === 1 ? 'acierto' : 'aciertos'} · ${a.mes} en los últimos 30 días</div></div>
-      <button class="qapl${hecho ? ' on' : ''}" onclick="toggleAcierto('${h.id}')">${hecho ? '✓ Aplicado' : 'Lo apliqué'}</button>
-    </div>${filaNota}`;
+    const regsHoy = (h.registros || []).filter(r => r && r.fecha === hs);
+    const si = regsHoy.filter(aplicadoReg).length, no = regsHoy.length - si;
+    const hoyTxt = regsHoy.length ? 'Hoy: ' + [si ? '✓ ' + si : '', no ? '✗ ' + no : ''].filter(Boolean).join(' · ') : '';
+    const sub = h.senal ? '🔔 ' + escH(h.senal) : '';
+    const ult = sitUlt && sitUlt.id === h.id ? regDe(h.id, sitUlt.ts) : null;
+    const det = ult ? [ult.lugar, ult.estado, ult.disparador].filter(Boolean).join(' · ') : '';
+    const fila = !ult ? '' : aplicadoReg(ult)
+      ? `<div class="qnota-sit"><input class="fi" id="sitn-${h.id}" maxlength="140" placeholder="Nota de una línea (opcional)" value="${escH(ult.nota || '')}" enterkeyhint="done" autocomplete="off" onkeydown="if(event.key==='Enter')guardarNotaSit()">
+        <button class="btn btn-p btn-sm" onclick="guardarNotaSit()">Guardar</button><button class="btn btn-g btn-sm" onclick="deshacerSit()">Deshacer</button></div>`
+      : `<div class="qnota-sit"><span class="qsit-ok">✗ Registrado${det ? ' · ' + escH(det) : ''}</span>
+        <button class="btn btn-g btn-sm" onclick="sitUlt=null;rHoy()">Listo</button><button class="btn btn-g btn-sm" onclick="deshacerSit()">Deshacer</button></div>`;
+    return `<div class="qhab sit${bloq}">
+      <div class="qh-info"><div class="qh-nom">${escH(h.nombre)}</div>${sub ? `<div class="qh-sub">${sub}</div>` : ''}<div class="qh-cnt">${tasaTxt(h)}</div>${hoyTxt ? `<div class="qh-hoy">${hoyTxt}</div>` : ''}</div>
+      <div class="qsit-bts"><button class="qapl" onclick="registrarSit('${h.id}',true)">✓ Lo apliqué</button><button class="qapl no" onclick="registrarSit('${h.id}',false)">✗ No lo apliqué</button></div>
+      ${fila}
+    </div>`;
   }).join('');
 }
 
@@ -2019,7 +2130,7 @@ function go(id) {
   const enMas = ['metas','diario','biblioteca'].includes(id);
   document.querySelectorAll('[data-sec]').forEach(n => n.classList.toggle('active', n.dataset.sec === id || (enMas && n.dataset.sec === 'mas')));
   const bm = document.getElementById('bmas'); if (bm) bm.classList.remove('open');
-  if (id !== 'hoy') sitNotaAbierta = null;
+  if (id !== 'hoy') { sitNotaAbierta = null; sitUlt = null; }
   if (enMas) { const sm = document.getElementById('sbMas'); if (sm) sm.classList.add('open'); const c = document.getElementById('sbMasCar'); if (c) c.textContent = '▾'; }
   const renders = {hoy:rHoy, dashboard:rDash, habitos:rHabitos, rutinas:rRutinas, patrones:rPatrones, metas:rMetas, diario:rDiario, biblioteca:rBiblioteca};
   if (renders[id]) renders[id]();
@@ -2352,10 +2463,94 @@ function guardarNotaAcierto(id) {
 function aciertos(h) {
   const dias = new Set();
   Object.keys(h.historial || {}).forEach(k => { if (isDone(h, k)) dias.add(k); });
-  (h.registros || []).forEach(r => { if (r && r.fecha) dias.add(r.fecha); });
+  (h.registros || []).forEach(r => { if (r && r.fecha && r.aplicado !== false) dias.add(r.fecha); });
   const d30 = new Date(); d30.setHours(12,0,0,0); d30.setDate(d30.getDate()-29);
   const desde = isoL(d30);
   return {total: dias.size, mes: [...dias].filter(k => k >= desde).length};
+}
+
+// ─── Situacionales (v4): «Lo apliqué» / «No lo apliqué», sin racha ───
+// Cada toque agrega un registro a h.registros: {fecha, ts, aplicado, lugar?, estado?, disparador?, nota?}.
+// Los registros antiguos sin «aplicado» y los días marcados en el historial cuentan como aplicados.
+const P3 = {
+  lugar: ['Trabajo', 'Casa', 'Carro', 'Otro'],
+  estado: ['Estrés', 'Cansancio', 'Soledad', 'Aburrimiento', 'Otro'],
+  disparador: ['Celular/redes', 'Una persona', 'Un pensamiento', 'Otro']
+};
+let sitUlt = null;   // {id, ts}: último registro hecho en Hoy (para la nota o deshacer)
+let p3 = null;       // hoja de 3 toques abierta: {id, ts, lugar, estado, disparador}
+const aplicadoReg = r => !!r && r.aplicado !== false;
+function regDe(id, ts) { const h = D.habitos.find(x => x.id === id); return h && (h.registros || []).find(r => r && r.ts === ts); }
+function registrarSit(id, aplicado) {
+  if (!primeraLectura) return;
+  const h = D.habitos.find(x => x.id === id); if (!h) return;
+  if (!Array.isArray(h.registros)) h.registros = [];
+  let ts = Date.now(); while (h.registros.some(r => r && r.ts === ts)) ts++;
+  h.registros.push({fecha: hoy(), ts, aplicado: !!aplicado});
+  sitUlt = {id, ts};
+  if (navigator.vibrate) try { navigator.vibrate(15); } catch(x) {}
+  save(); renderActivo();
+  if (aplicado) notif('✓ Registrado'); else abrirP3(id, ts);
+}
+function guardarNotaSit() {
+  if (!sitUlt) return;
+  const u = sitUlt, r = regDe(u.id, u.ts);
+  const v = (document.getElementById('sitn-' + u.id)?.value || '').trim();
+  sitUlt = null;
+  if (document.activeElement) try { document.activeElement.blur(); } catch(x) {}
+  if (r && (r.nota || '') !== v) { if (v) r.nota = v; else delete r.nota; save(); notif('Nota guardada'); }
+  renderActivo();
+}
+function deshacerSit() {
+  if (!sitUlt) return;
+  const u = sitUlt, h = D.habitos.find(x => x.id === u.id);
+  sitUlt = null;
+  if (h && Array.isArray(h.registros)) h.registros = h.registros.filter(r => !(r && r.ts === u.ts));
+  save(); renderActivo(); notif('Registro quitado');
+}
+function abrirP3(id, ts) {
+  const h = D.habitos.find(x => x.id === id);
+  p3 = {id, ts, lugar: '', estado: '', disparador: ''};
+  document.getElementById('p3-hab').textContent = h ? h.nombre : '';
+  document.getElementById('p3-nota').value = '';
+  rP3(); openM('mPat3');
+}
+function rP3() {
+  Object.keys(P3).forEach(c => {
+    document.getElementById('p3-' + c).innerHTML = P3[c].map(v =>
+      `<button class="qchip${p3 && p3[c] === v ? ' sel' : ''}" onclick="elegirP3('${c}','${v}')">${v}</button>`).join('');
+  });
+}
+function elegirP3(c, v) { if (!p3) return; p3[c] = p3[c] === v ? '' : v; rP3(); }
+function guardarP3() {
+  const q = p3; p3 = null; closeM('mPat3');
+  if (!q) return;
+  const r = regDe(q.id, q.ts);
+  const nota = (document.getElementById('p3-nota').value || '').trim();
+  if (r) {
+    ['lugar', 'estado', 'disparador'].forEach(c => { if (q[c]) r[c] = q[c]; else delete r[c]; });
+    if (nota) r.nota = nota; else delete r.nota;
+    save(); notif('Guardado');
+  }
+  renderActivo();
+}
+function omitirP3() { p3 = null; closeM('mPat3'); renderActivo(); }
+// Tasa de los últimos 30 días: aplicados / registrados. Un día marcado en el historial (v3)
+// cuenta como un aplicado si ese día no tiene ya un registro aplicado.
+function tasaSit(h) {
+  const d30 = new Date(); d30.setHours(12,0,0,0); d30.setDate(d30.getDate()-29);
+  const desde = isoL(d30), hs = hoy();
+  const regs = (h.registros || []).filter(r => r && r.fecha && r.fecha >= desde && r.fecha <= hs);
+  let si = regs.filter(aplicadoReg).length, total = regs.length;
+  const diasSi = new Set(regs.filter(aplicadoReg).map(r => r.fecha));
+  Object.keys(h.historial || {}).forEach(k => { if (k >= desde && k <= hs && isDone(h, k) && !diasSi.has(k)) { si++; total++; } });
+  return {si, total};
+}
+function tasaTxt(h) {
+  const t = tasaSit(h);
+  if (t.total) return t.si + ' de ' + t.total + ' este mes';
+  const alguno = (h.registros || []).length || Object.keys(h.historial || {}).some(k => isDone(h, k));
+  return alguno ? 'sin registros este mes' : 'sin registros aún';
 }
 
 function toggleNotaDash(id) {
@@ -2387,7 +2582,7 @@ function registrarSituacional(id) {
   const h = D.habitos.find(x=>x.id===id); if(!h) return;
   const nota = document.getElementById('sit-nota-'+id)?.value.trim()||'';
   if(!h.registros) h.registros=[];
-  h.registros.push({fecha:hoy(), nota, ts:Date.now()});
+  h.registros.push({fecha:hoy(), nota, ts:Date.now(), aplicado:true});
   save(); rDash(); notif('✓ Registrado');
 }
 
@@ -2458,7 +2653,7 @@ function fHab(f,btn) {
 
 // Racha (consolidación y demás) o contador de aciertos (situacionales) en la tarjeta del hábito.
 function marcadorHab(h) {
-  if (h.frecuencia === 'situacional') { const a = aciertos(h); return '✓' + a.total + '<div class="hst-sub">' + a.mes + ' en 30 d</div>'; }
+  if (h.frecuencia === 'situacional') return '⚡<div class="hst-sub">' + tasaTxt(h) + '</div>';
   const ay = new Date(); ay.setHours(12,0,0,0); ay.setDate(ay.getDate()-1);
   return '🔥' + (isDone(h, hoy()) ? calcRacha(h) : calcRacha(h, ay));
 }
@@ -2478,7 +2673,8 @@ function rHabitos() {
     return;
   }
   lista.innerHTML = hab.map(h=>{
-    const done=isDone(h,hoy());
+    const esSit = h.frecuencia==='situacional';
+    const done = esSit ? ((h.registros||[]).some(r => r && r.fecha===hoy() && aplicadoReg(r)) || isDone(h,hoy())) : isDone(h,hoy());
     const wdots=[...Array(7)].map((_,i)=>{
       const d=new Date(); d.setDate(d.getDate()-(6-i));
       const k=isoL(d);
@@ -2502,7 +2698,7 @@ function rHabitos() {
 
     return `
     <div class="habit-item ${h.tipo==='negativo'?'':''}">
-      <div class="hcheck ${done?'done':''}" onclick="${h.frecuencia==='situacional'?'toggleAcierto':'toggleHab'}('${h.id}')" title="${h.frecuencia==='situacional'?'Lo apliqué hoy':'Hecho hoy'}">${done?'✓':''}</div>
+      <div class="hcheck ${done?'done':''}" onclick="${esSit?`registrarSit('${h.id}',true)`:`toggleHab('${h.id}')`}" title="${esSit?'Lo apliqué (agrega un registro)':'Hecho hoy'}">${done?'✓':''}</div>
       <div class="hinfo">
         <div class="hname" style="${done?'opacity:.45':''}">${h.nombre}</div>
         <div class="hmeta">${h.senal?'🔔 '+h.senal:''}${h.version2min?(h.senal?' · ':'')+'⏱ 2 min: '+escH(h.version2min):''}</div>
@@ -3936,7 +4132,30 @@ function saveEditPatron() {
   notif('✓ Observación actualizada');
 }
 
+// ─── Patrones (v4): lo registrado al tocar «No lo apliqué», lo más nuevo primero ───
+function rPatReg() {
+  const el = document.getElementById('pat-reg'); if (!el) return;
+  const n = document.getElementById('pat-ant-n'); if (n) n.textContent = '(' + (D.patrones || []).length + ')';
+  const regs = [];
+  (D.habitos || []).forEach(h => (h.registros || []).forEach(r => { if (r && r.aplicado === false) regs.push({h, r}); }));
+  regs.sort((a, b) => (b.r.ts || 0) - (a.r.ts || 0));
+  if (!regs.length) { el.innerHTML = '<div class="qvacio">Aún no hay registros. Cuando toques «No lo apliqué» en Hoy, aquí verás dónde estabas, cómo estabas y qué lo disparó.</div>'; return; }
+  const d30 = new Date(); d30.setHours(12,0,0,0); d30.setDate(d30.getDate()-29);
+  const desde = isoL(d30), rec = regs.filter(x => (x.r.fecha || '') >= desde);
+  const top = c => { const m = {}; rec.forEach(x => { const v = x.r[c]; if (v) m[v] = (m[v] || 0) + 1; });
+    const e = Object.entries(m).sort((a, b) => b[1] - a[1])[0]; return e ? escH(e[0]) + ' (' + e[1] + ')' : '—'; };
+  const resumen = rec.length ? `<div class="card" style="margin-bottom:12px"><div class="qsub" style="margin-top:0">Lo más frecuente <span>· últimos 30 días · ${rec.length} ${rec.length === 1 ? 'registro' : 'registros'}</span></div>
+    <div class="pres"><div><span>Dónde</span>${top('lugar')}</div><div><span>Cómo estabas</span>${top('estado')}</div><div><span>Qué lo disparó</span>${top('disparador')}</div></div></div>` : '';
+  el.innerHTML = resumen + regs.map(({h, r}) => {
+    const chips = [r.lugar, r.estado, r.disparador].filter(Boolean).map(v => `<span>${escH(v)}</span>`).join('');
+    const hora = r.ts ? ' · ' + horaCorta(new Date(r.ts)) : '';
+    return `<div class="preg"><div class="f">${escH(r.fecha)}${hora} · ${escH(h.nombre)}</div><div class="c">${chips || '<span>sin detalle</span>'}</div>${r.nota ? `<div class="n">${escH(r.nota)}</div>` : ''}</div>`;
+  }).join('');
+}
+function toggleFormLargo() { const f = document.getElementById('pat-largo'); if (f) f.style.display = f.style.display === 'none' ? 'block' : 'none'; }
+
 function rPatrones() {
+  rPatReg();
   if(!D.bloques) D.bloques=[];
   poblarSelectHabitos();
   poblarSelectBloques();
@@ -4011,8 +4230,6 @@ function patronSubItemHtml(p, expanded) {
         ${habVinc?`<span class="badge b-${habVinc.tipo}" style="margin-top:4px;display:inline-block">${habVinc.nombre}</span>`:''}
       </div>
       <div style="display:flex;gap:6px">
-        <button class="btn btn-g" style="padding:2px 8px;font-size:11px" onclick="event.stopPropagation();openEditPatron('${p.id}')">✏️</button>
-        <button class="btn btn-d" style="padding:2px 8px;font-size:11px" onclick="event.stopPropagation();delPatron('${p.id}')">✕</button>
         <button class="btn btn-g" style="padding:2px 8px;font-size:11px" onclick="event.stopPropagation();collapsePatronItem('${p.id}')">▲ Cerrar</button>
       </div>
     </div>
@@ -4044,12 +4261,7 @@ function togglePatronAlbum(key) {
     const b = D.bloques.find(x=>x.id===key); if(!b) return;
     const hLen = (b.ia_analisis_historial||[]).length;
     headerHtml = `<div><span style="font-size:15px;font-weight:600;color:var(--purple)">◈ ${b.nombre}</span><span style="font-size:11px;color:var(--muted);margin-left:8px">${obs.length} observación${obs.length!==1?'es':''}</span></div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
-        <button class="btn btn-g btn-sm" style="font-size:11px;padding:3px 8px" onclick="exportBloque('${b.id}')">↓ Exportar</button>
-        <button class="btn btn-g btn-sm" style="font-size:11px;padding:3px 8px" onclick="openImportIABloque('${b.id}')">🤖 Importar análisis</button>
-        <button class="btn btn-g btn-sm" style="font-size:11px;padding:3px 8px" onclick="openEditBloque('${b.id}')">✏️ Editar bloque</button>
-        <button class="btn btn-d btn-sm" style="font-size:11px;padding:3px 8px" onclick="delBloque('${b.id}')">✕ Eliminar bloque</button>
-      </div>`;
+`;
     var analisisHtml='';
     if(hLen>0){
       const ult = b.ia_analisis_historial[hLen-1];
