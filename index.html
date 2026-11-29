@@ -399,12 +399,63 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .qdia.hoy .l{color:var(--text);font-weight:700;}
 .qdia.hoy .p{border-color:var(--gold);}
 .qdia.fut{opacity:.4;}
-.qimportante{width:100%;justify-content:center;margin-top:26px;padding:14px;font-size:14px;}
+.qimportante{width:100%;justify-content:center;margin-top:10px;padding:14px;font-size:14px;}
+.qnuevo{width:100%;justify-content:center;margin-top:22px;padding:12px;font-size:13px;}
+.qdia .p.em{border:none;width:auto;height:18px;font-size:16px;line-height:18px;background:none;}
+#q-prom{font-weight:400;text-transform:none;letter-spacing:0;}
+
+/* HOY: HÁBITOS DE UN TOQUE (v3) */
+.qhab{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);margin-bottom:8px;}
+.qhab .qh-info{flex:1;min-width:0;}
+.qhab .qh-nom{font-size:15px;font-weight:500;line-height:1.3;word-break:break-word;}
+.qhab .qh-sub{font-size:12px;color:var(--dim);margin-top:3px;line-height:1.4;word-break:break-word;}
+.qhab .qh-cnt{font-size:12px;color:var(--blue);margin-top:4px;font-family:'DM Mono',monospace;}
+.qhab .qh-av{font-size:12px;color:var(--gold);margin-top:4px;line-height:1.4;}
+.qhab .qh-rch{font-family:'DM Mono',monospace;font-size:13px;color:var(--gold);white-space:nowrap;text-align:right;}
+.qhab .qh-rch small{display:block;font-size:10px;color:var(--dim);font-family:'DM Sans',sans-serif;}
+.qhab.hecho{border-color:var(--gold);}
+.qhab.hecho .qh-nom{opacity:.7;}
+.qhab.descansa{opacity:.6;}
+.qtick{width:46px;height:46px;border-radius:50%;border:2px solid var(--border);background:transparent;color:var(--text);font-size:20px;cursor:pointer;flex-shrink:0;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;}
+.qtick.on{background:var(--gold);border-color:var(--gold);color:#10302c;font-weight:700;}
+.qtick:active{transform:scale(.92);}
+.qapl{padding:10px 12px;border-radius:20px;border:1px solid var(--blue);background:transparent;color:var(--blue);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:'DM Sans',sans-serif;-webkit-tap-highlight-color:transparent;}
+.qapl.on{background:var(--blue);color:#10302c;}
+.qhab-bloq .qtick,.qhab-bloq .qapl{opacity:.45;pointer-events:none;}
+.qnota-sit{display:flex;gap:6px;margin:-2px 0 10px;}
+.qnota-sit .fi{flex:1;font-size:14px;padding:9px 12px;}
+.qvacio{font-size:13px;color:var(--dim);padding:6px 0 2px;line-height:1.5;}
+
+/* ETAPA DE UN HÁBITO: un toque (v3) */
+.etapas{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}
+.etapas button{padding:4px 9px;border-radius:14px;border:1px solid var(--border);background:transparent;color:var(--dim);font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.etapas button.on{background:var(--gold);border-color:var(--gold);color:#10302c;font-weight:600;}
+.lim-it{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.lim-it .n{flex:1;min-width:140px;font-size:13px;}
+.hst-sub{font-size:9px;color:var(--dim);font-family:'DM Sans',sans-serif;text-align:center;}
+
+/* MENÚ DE 4 OPCIONES (v3) */
+.nav-car{margin-left:auto;font-size:11px;color:var(--dim);}
+.nav-sub{display:none;padding-left:14px;}
+.nav-sub.open{display:block;}
+.bnav,.bmas{display:none;}
+@media(max-width:768px){
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:95;background:var(--surface);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom);}
+  .bnav-it{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;background:none;border:none;color:var(--dim);font-size:11px;font-family:'DM Sans',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .bnav-it .bi{font-size:17px;line-height:1;}
+  #s-habitos .tabs{flex-wrap:wrap;width:auto;max-width:100%;}
+  .bnav-it.active{color:var(--gold);font-weight:600;}
+  .bmas{position:fixed;right:8px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:96;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 6px 24px rgba(0,0,0,.35);padding:6px;flex-direction:column;min-width:200px;}
+  .bmas.open{display:flex;}
+  .bmas button{display:flex;align-items:center;gap:10px;padding:12px 14px;background:none;border:none;color:var(--text);font-size:15px;text-align:left;border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;cursor:pointer;}
+  .bmas button.active{color:var(--gold);font-weight:600;}
+  .sync-bar{bottom:calc(49px + env(safe-area-inset-bottom))!important;border-bottom:1px solid var(--border)!important;}
+  .main{padding-top:18px!important;padding-bottom:110px!important;}
+}
 @media(max-width:768px){.qtit{font-size:26px;}.qcara .em{font-size:34px;}.qcara .lb{font-size:10px;}}
 </style>
 </head>
 <body>
-<button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
 
 
 <!-- SYNC BAR -->
@@ -419,19 +470,31 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 <div class="sidebar" id="sidebar">
   <div class="sb-logo"><div class="init">Diario</div><div class="sub">Desarrollo personal</div></div>
   <div class="sb-date" id="sbDate"></div>
+  <!-- Menú de 4 opciones (v3). Rutinas y Dashboard salen del menú; sus secciones y datos siguen. -->
   <div class="nav-sec">
-    <div class="nav-lbl">Principal</div>
-    <div class="nav-item active" onclick="go('hoy')"><span class="nav-icon">●</span>Hoy</div>
-    <div class="nav-item" onclick="go('dashboard')"><span class="nav-icon">◈</span>Dashboard</div>
-    <div class="nav-lbl">Crecimiento</div>
-    <div class="nav-item" onclick="go('habitos')"><span class="nav-icon">⬡</span>Hábitos</div>
-    <div class="nav-item" onclick="go('rutinas')"><span class="nav-icon">⊞</span>Rutinas</div>
-    <div class="nav-item" onclick="go('patrones')"><span class="nav-icon">◉</span>Detector Patrones</div>
-    <div class="nav-item" onclick="go('metas')"><span class="nav-icon">◎</span>Metas</div>
-    <div class="nav-item" onclick="go('diario')"><span class="nav-icon">✦</span>Diario Mental</div>
-    <div class="nav-lbl">Conocimiento</div>
-    <div class="nav-item" onclick="go('biblioteca')"><span class="nav-icon">▣</span>Biblioteca</div>
+    <div class="nav-item active" data-sec="hoy" onclick="go('hoy')"><span class="nav-icon">●</span>Hoy</div>
+    <div class="nav-item" data-sec="habitos" onclick="go('habitos')"><span class="nav-icon">⬡</span>Hábitos</div>
+    <div class="nav-item" data-sec="patrones" onclick="go('patrones')"><span class="nav-icon">◉</span>Patrones</div>
+    <div class="nav-item" data-sec="mas" onclick="toggleMasSb()"><span class="nav-icon">⋯</span>Más<span class="nav-car" id="sbMasCar">▸</span></div>
+    <div class="nav-sub" id="sbMas">
+      <div class="nav-item" data-sec="metas" onclick="go('metas')"><span class="nav-icon">◎</span>Metas</div>
+      <div class="nav-item" data-sec="diario" onclick="go('diario')"><span class="nav-icon">✦</span>Diario completo</div>
+      <div class="nav-item" data-sec="biblioteca" onclick="go('biblioteca')"><span class="nav-icon">▣</span>Biblioteca</div>
+    </div>
   </div>
+</div>
+
+<!-- Menú inferior en el celular -->
+<nav class="bnav" id="bnav">
+  <button class="bnav-it active" data-sec="hoy" onclick="go('hoy')"><span class="bi">●</span>Hoy</button>
+  <button class="bnav-it" data-sec="habitos" onclick="go('habitos')"><span class="bi">⬡</span>Hábitos</button>
+  <button class="bnav-it" data-sec="patrones" onclick="go('patrones')"><span class="bi">◉</span>Patrones</button>
+  <button class="bnav-it" data-sec="mas" onclick="toggleMasMovil(event)"><span class="bi">⋯</span>Más</button>
+</nav>
+<div class="bmas" id="bmas">
+  <button data-sec="metas" onclick="go('metas')"><span class="bi">◎</span>Metas</button>
+  <button data-sec="diario" onclick="go('diario')"><span class="bi">✦</span>Diario completo</button>
+  <button data-sec="biblioteca" onclick="go('biblioteca')"><span class="bi">▣</span>Biblioteca</button>
 </div>
 
 <div class="main">
@@ -449,8 +512,18 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
     <div class="qchips" id="q-chips"></div>
     <div class="qsub">Una frase <span>(opcional · dicta con el micrófono del teclado)</span></div>
     <input class="fi qnota" id="q-nota" maxlength="200" placeholder="Lo que resume tu día…" autocomplete="off" enterkeyhint="done" oninput="notaHoyInput()" onchange="notaHoyGuardar()" onkeydown="if(event.key==='Enter')this.blur()">
-    <div class="qsub">Esta semana</div>
+    <div class="qsub">Ánimo de la semana <span id="q-prom"></span></div>
     <div class="qsemana" id="q-semana"></div>
+    <!-- Hábitos de un toque (v3) -->
+    <div id="q-hab-wrap">
+      <div class="qsub">Hábitos de hoy</div>
+      <div id="q-hab"></div>
+    </div>
+    <div id="q-sit-wrap">
+      <div class="qsub">Cuando se presente <span>(situacionales)</span></div>
+      <div id="q-sit"></div>
+    </div>
+    <button class="btn btn-g qnuevo" onclick="abrirNuevoHabito()">+ Nuevo hábito</button>
     <button class="btn btn-g qimportante" onclick="abrirDiarioCompleto()">✦ Pasó algo importante</button>
   </div>
 </div>
@@ -498,7 +571,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
       <div class="guide-row"><span class="guide-row-ico">⚡</span><span><span class="guide-tag">Acción</span>En hábitos negativos, escribe el comportamiento de REEMPLAZO, no el hábito malo.</span></div>
       <div class="guide-row"><span class="guide-row-ico">🔥</span><span><span class="guide-tag">Consolidación</span>Aparece en tu dashboard con racha diaria. Úsalo mientras lo estás instalando (semanas o meses).</span></div>
       <div class="guide-row"><span class="guide-row-ico">⚡</span><span><span class="guide-tag">Situacional</span>No tiene fecha fija. Aparece como "oportunidad del día". Ej: hábitos que ocurren en contextos específicos.</span></div>
-      <div class="guide-row"><span class="guide-row-ico">✅</span><span><span class="guide-tag">Arraigado</span>Ya es automático. Se archiva. No necesita seguimiento.</span></div>
+      <div class="guide-row"><span class="guide-row-ico">✅</span><span><span class="guide-tag">Arraigado</span>Ya es automático. No necesita seguimiento.</span></div>
+      <div class="guide-row"><span class="guide-row-ico">📦</span><span><span class="guide-tag">Archivado</span>Lo dejas de lado por ahora. No se borra: su historial queda guardado.</span></div>
+      <div class="guide-row"><span class="guide-row-ico">✌️</span><span><span class="guide-tag">De 2 en 2</span>Lo recomendable es tener 2 hábitos en consolidación a la vez. Cambia la etapa de cada uno con un toque.</span></div>
     </div>
   </div>
   <div id="weekStrip" class="week-strip"></div>
@@ -508,8 +583,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
       <button class="tab" onclick="fHab('consolidacion',this)">🔥 En consolidación</button>
       <button class="tab" onclick="fHab('situacional',this)">⚡ Situacionales</button>
       <button class="tab" onclick="fHab('arraigado',this)">✅ Arraigados</button>
+      <button class="tab" onclick="fHab('archivado',this)">📦 Archivados</button>
     </div>
-    <button class="btn btn-p" onclick="openM('mHabito')">+ Nuevo hábito</button>
+    <button class="btn btn-p" onclick="abrirNuevoHabito()">+ Nuevo hábito</button>
   </div>
   <div id="hab-list"></div>
 </div>
@@ -765,6 +841,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
     <input class="fi" id="h-nom" placeholder="Ej: Leer 20 minutos antes de dormir" oninput="checkNombreHabito(this,'h-nom-warn')">
     <div class="val-warn" id="h-nom-warn">💡 Intenta formularlo en positivo — describe lo que harás, no lo que evitarás. Ej: en lugar de <em>"no dormir tanto"</em> → <em>"Levantarme a las 6:00"</em></div>
   </div>
+  <div class="fg"><div class="fl">Después de… <span style="font-weight:400;color:var(--dim)">(lo engancho a algo que ya hago)</span></div><input class="fi" id="h-sen" placeholder="Ej: Después del café de la mañana"></div>
+  <div class="fg"><div class="fl">Versión de 2 minutos <span style="font-weight:400;color:var(--dim)">(lo mínimo que cuenta)</span></div><input class="fi" id="h-v2" placeholder="Ej: Abrir el libro y leer una página"></div>
+  <button type="button" class="expand-btn" id="h-mas-btn" onclick="toggleMasHab()">▼ Más detalles</button>
+  <div id="h-mas" style="display:none;margin-top:10px">
   <div class="frow">
     <div class="fg"><div class="fl">Categoría</div>
       <select class="fs" id="h-cat">
@@ -815,7 +895,6 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
   </div>
   <div class="divider"></div>
   <div style="font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:600;margin-bottom:12px">Bucle del hábito (Atomic Habits)</div>
-  <div class="fg"><div class="fl">🔔 Señal (trigger)</div><input class="fi" id="h-sen" placeholder="¿Qué lo activa? Ej: Después del café matutino"></div>
   <div class="fg"><div class="fl">💭 Anhelo (¿por qué lo quieres?)</div><input class="fi" id="h-anh" placeholder="Ej: Sentirme más cultivado e inteligente"></div>
   <div class="fg">
     <div class="fl tt-wrap">⚡ Acción (rutina concreta)
@@ -825,7 +904,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
     <input class="fi" id="h-acc" placeholder="Ej: Leer 20 min con el celular en modo avión">
   </div>
   <div class="fg"><div class="fl">🎁 Recompensa</div><input class="fi" id="h-rec" placeholder="Ej: Marcar avance, sentir satisfacción"></div>
-  <div style="display:flex;gap:10px;margin-top:8px">
+  </div>
+  <div style="display:flex;gap:10px;margin-top:14px">
     <button class="btn btn-p" onclick="saveHabito()">Guardar hábito</button>
     <button class="btn btn-g" onclick="closeM('mHabito')">Cancelar</button>
   </div>
@@ -997,9 +1077,11 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
         <option value="consolidacion">🔥 En consolidación</option>
         <option value="situacional">⚡ Situacional</option>
         <option value="arraigado">✅ Arraigado</option>
+        <option value="archivado">📦 Archivado</option>
       </select>
     </div>
   </div>
+  <div class="fg"><div class="fl">Versión de 2 minutos</div><input class="fi" id="eh-v2" placeholder="Ej: Abrir el libro y leer una página"></div>
   <div class="fg">
     <div class="fl">Tipo de hábito</div>
     <div style="display:flex;gap:8px;margin-top:4px">
@@ -1028,7 +1110,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
   </div>
   <div class="divider"></div>
   <div style="font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:600;margin-bottom:12px">Bucle del hábito (Atomic Habits)</div>
-  <div class="fg"><div class="fl">🔔 Señal (trigger)</div><input class="fi" id="eh-sen" placeholder="¿Qué lo activa? Ej: Después del café matutino"></div>
+  <div class="fg"><div class="fl">🔔 Después de… (señal)</div><input class="fi" id="eh-sen" placeholder="Ej: Después del café de la mañana"></div>
   <div class="fg"><div class="fl">💭 Anhelo (¿por qué lo quieres?)</div><input class="fi" id="eh-anh" placeholder="Ej: Sentirme más productivo"></div>
   <div class="fg"><div class="fl" id="eh-acc-label">⚡ Acción (rutina concreta)</div><input class="fi" id="eh-acc" placeholder="Ej: Leer 20 min con el celular en modo avión"></div>
   <div class="fg"><div class="fl">🎁 Recompensa</div><input class="fi" id="eh-rec" placeholder="Ej: Marcar avance, sentir satisfacción"></div>
@@ -1395,6 +1477,16 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 </div>
 </div>
 
+<!-- Límite suave de 2 en consolidación (v3): avisa y sugiere, no bloquea -->
+<div class="modal-ov" id="mLimite">
+<div class="modal" style="width:460px">
+  <div class="modal-hdr"><div class="modal-title">De 2 en 2</div><button class="modal-close" onclick="closeM('mLimite')">✕</button></div>
+  <div id="lim-txt" style="font-size:13px;color:var(--dim);line-height:1.6;margin-bottom:12px"></div>
+  <div id="lim-lista"></div>
+  <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-g" onclick="closeM('mLimite')">Seguir así</button></div>
+</div>
+</div>
+
 <div class="notif" id="notif"></div>
 
 <script>
@@ -1413,7 +1505,7 @@ let fHabF = 'todos', fMetF = 'todas', fLibF = 'todos';
 // enlace .../#gas=<url codificada> (el fragmento no viaja al servidor) o
 // pegándola en «Conectar con Drive», y queda en localStorage.
 // ─────────────────────────────────────────────
-const APP_VERSION = 'v2';          // igual que VERSION en sw.js (interno, para el caché)
+const APP_VERSION = 'v3';          // igual que VERSION en sw.js (interno, para el caché)
 const APP_FECHA   = '29-nov-2026'; // lo que ve él: cambiar a la fecha de cada publicación
 const SK_URL='dp_gas_url', SK_NOMBRE='dp_nombre';
 const LS_KEY='lm_dp_v3', LS_BASE='dp_base', LS_PEND='dp_pend', LS_ULT='dp_ultima_sync';
@@ -1544,12 +1636,37 @@ function fusionarCol(c, L, R, B, borr) {
     if (!mB) { out.push(r); return; }              // sin base: manda Drive
     const b = mB.get(r.id);
     if (!l) { if (!b) out.push(r); return; }       // no está aquí: nuevo en Drive, o borrado aquí
+    // Hábitos (v3): si cambió en los dos equipos, se combinan campo por campo y el
+    // historial día por día, para que ninguna marca se pierda entre el celular y la PC.
+    if (c === 'habitos' && !igual(l, r) && (!b || (!igual(l, b) && !igual(r, b)))) { out.push(fusionarHabito(l, r, b || {})); return; }
     if (!b) { out.push(l); return; }
     out.push(igual(l, b) ? r : l);                  // no cambió aquí → Drive; cambió aquí → aquí
   });
   // Creados aquí (si estaban en la base y ya no en Drive, se borraron en el otro equipo)
   const nuevos = conId(L).filter(l => !mR.has(l.id) && !(mB && mB.has(l.id) && (c !== 'diario' || borr.has(l.id))) && !(c === 'diario' && borr.has(l.id)));
   return AL_INICIO[c] ? nuevos.concat(out) : out.concat(nuevos);
+}
+
+// Combinación de tres vías de un hábito editado en los dos equipos: cada campo manda
+// donde cambió; el historial se combina por fecha (una marca o un desmarque hecho en
+// cualquiera de los dos lados se respeta). La racha se recalcula con el historial unido.
+function fusionarHabito(l, r, b) {
+  const out = {};
+  new Set([...Object.keys(l), ...Object.keys(r)]).forEach(k => {
+    if (k === 'historial' || k === 'racha' || k === 'rachaMax') return;
+    const v = igual(l[k], b[k]) ? r[k] : l[k];
+    if (v !== undefined) out[k] = v;
+  });
+  const obj = x => (x && typeof x === 'object' && !Array.isArray(x)) ? x : {};
+  const hl = obj(l.historial), hr = obj(r.historial), hb = obj(b.historial), h = {};
+  new Set([...Object.keys(hl), ...Object.keys(hr)]).forEach(d => {
+    const v = igual(hl[d], hb[d]) ? hr[d] : hl[d];
+    if (v !== undefined) h[d] = v;
+  });
+  out.historial = h;
+  out.racha = calcRacha(out);
+  out.rachaMax = Math.max(l.rachaMax || 0, r.rachaMax || 0, out.racha);
+  return out;
 }
 
 // Dos entradas del mismo día (hechas en dos equipos) se combinan en una sola.
@@ -1784,9 +1901,80 @@ function rHoy() {
   // Semana (lunes a domingo)
   const lun = new Date(); lun.setHours(12,0,0,0); lun.setDate(lun.getDate() - ((lun.getDay()+6) % 7));
   const hoyS = hoy();
+  // Ánimo de la semana (antes en el Dashboard): la carita de cada día registrado.
+  const humorDe = new Map((D.diario||[]).filter(x => x && x.fecha).map(x => [x.fecha, x.humor]));
+  const emDe = v => (CARAS.find(c => c[0] === v) || [])[1];
+  const sem = [];
   document.getElementById('q-semana').innerHTML = ['L','M','X','J','V','S','D'].map((l,i) => {
     const d = new Date(lun); d.setDate(lun.getDate()+i); const k = isoL(d);
-    return `<div class="qdia${k === hoyS ? ' hoy' : ''}${k > hoyS ? ' fut' : ''}"><div class="l">${l}</div><div class="p${hubo.has(k) ? ' lleno' : ''}"></div></div>`;
+    const hv = humorDe.get(k), em = emDe(hv);
+    if (em) sem.push(hv);
+    const punto = em ? `<div class="p em">${em}</div>` : `<div class="p${hubo.has(k) ? ' lleno' : ''}"></div>`;
+    return `<div class="qdia${k === hoyS ? ' hoy' : ''}${k > hoyS ? ' fut' : ''}"><div class="l">${l}</div>${punto}</div>`;
+  }).join('');
+  const prom = document.getElementById('q-prom');
+  if (prom) prom.textContent = sem.length ? '· promedio ' + (sem.reduce((a,b)=>a+b,0)/sem.length).toFixed(1).replace('.', ',') + ' de 5' : '';
+
+  rHoyHabitos();
+}
+
+// ─── Hoy: hábitos de un toque (v3) ───
+let sitNotaAbierta = null; // situacional al que se le acaba de registrar un acierto (para la nota)
+function marcarHabHoy(id) {
+  if (!primeraLectura) return;
+  if (navigator.vibrate) try { navigator.vibrate(15); } catch(x) {}
+  toggleHab(id);
+}
+// Último día anterior a hoy en que el hábito tocaba (respeta los días específicos).
+function diaAnteriorQueToca(h) {
+  const dias = h.diasEspecificos || [];
+  const f = new Date(); f.setHours(12,0,0,0);
+  for (let i = 0; i < 7; i++) { f.setDate(f.getDate()-1); if (!dias.length || dias.includes(f.getDay())) return isoL(f); }
+  return null;
+}
+function rHoyHabitos() {
+  const cont = document.getElementById('q-hab'), contS = document.getElementById('q-sit');
+  if (!cont || !contS) return;
+  const hs = hoy(), dSem = new Date().getDay();
+  const bloq = !primeraLectura ? ' qhab-bloq' : '';
+  const cons = (D.habitos||[]).filter(h => etapaDe(h) === 'consolidacion');
+  const sits = (D.habitos||[]).filter(h => etapaDe(h) === 'situacional');
+  cont.innerHTML = cons.length ? cons.map(h => {
+    if (!h.historial || typeof h.historial !== 'object') h.historial = {};
+    const hecho = isDone(h, hs);
+    const dias = h.diasEspecificos || [];
+    const toca = !dias.length || dias.includes(dSem);
+    // Racha: con hoy marcado, la de hoy; si aún no, la que viene de ayer (se mantiene si marcas hoy).
+    const ay = new Date(); ay.setHours(12,0,0,0); ay.setDate(ay.getDate()-1);
+    const racha = hecho ? calcRacha(h) : calcRacha(h, ay);
+    const ant = diaAnteriorQueToca(h);
+    const fallo = ant && !isDone(h, ant) && (!h.creado || h.creado <= ant) && Object.keys(h.historial).length > 0;
+    let av = '';
+    if (fallo && !hecho && toca) av = '<div class="qh-av">La vez anterior no se marcó, y está bien. Nunca fallar dos veces: hoy cuenta.</div>';
+    else if (fallo && hecho) av = '<div class="qh-av">Volviste hoy. Eso es lo que cuenta.</div>';
+    const sub = [h.senal ? '🔔 ' + escH(h.senal) : '', h.version2min ? '⏱ 2 min: ' + escH(h.version2min) : '', !toca ? 'Hoy no toca' : ''].filter(Boolean).join(' · ');
+    return `<div class="qhab${hecho ? ' hecho' : ''}${!toca && !hecho ? ' descansa' : ''}${bloq}">
+      <button class="qtick${hecho ? ' on' : ''}" onclick="marcarHabHoy('${h.id}')" aria-label="${hecho ? 'Desmarcar' : 'Hecho hoy'}">${hecho ? '✓' : ''}</button>
+      <div class="qh-info"><div class="qh-nom">${escH(h.nombre)}</div>${sub ? `<div class="qh-sub">${sub}</div>` : ''}${av}</div>
+      <div class="qh-rch">🔥${racha}<small>${racha === 1 ? 'día' : 'días'}</small></div>
+    </div>`;
+  }).join('') : '<div class="qvacio">No tienes hábitos en consolidación. Crea uno o pásalo a consolidación desde Hábitos.</div>';
+  document.getElementById('q-sit-wrap').style.display = sits.length ? 'block' : 'none';
+  contS.innerHTML = sits.map(h => {
+    if (!h.historial || typeof h.historial !== 'object') h.historial = {};
+    const hecho = isDone(h, hs);
+    const a = aciertos(h);
+    const reg = h.historial[hs];
+    const nota = (reg && typeof reg === 'object' && reg.nota) || '';
+    const sub = [h.senal ? '🔔 ' + escH(h.senal) : '', hecho && nota ? '📝 ' + escH(nota) : ''].filter(Boolean).join(' · ');
+    const filaNota = hecho && (sitNotaAbierta === h.id) ? `<div class="qnota-sit">
+      <input class="fi" id="sitn-${h.id}" maxlength="140" placeholder="Nota de una línea (opcional)" value="${escH(nota)}" enterkeyhint="done" autocomplete="off" onkeydown="if(event.key==='Enter')guardarNotaAcierto('${h.id}')">
+      <button class="btn btn-p btn-sm" onclick="guardarNotaAcierto('${h.id}')">Guardar</button></div>`
+      : (hecho && !nota ? `<div class="qnota-sit"><button class="btn btn-g btn-sm" onclick="sitNotaAbierta='${h.id}';rHoy();document.getElementById('sitn-${h.id}')?.focus()">+ Nota (opcional)</button></div>` : '');
+    return `<div class="qhab${hecho ? ' hecho' : ''}${bloq}">
+      <div class="qh-info"><div class="qh-nom">${escH(h.nombre)}</div>${sub ? `<div class="qh-sub">${sub}</div>` : ''}<div class="qh-cnt">✓ ${a.total} ${a.total === 1 ? 'acierto' : 'aciertos'} · ${a.mes} en los últimos 30 días</div></div>
+      <button class="qapl${hecho ? ' on' : ''}" onclick="toggleAcierto('${h.id}')">${hecho ? '✓ Aplicado' : 'Lo apliqué'}</button>
+    </div>${filaNota}`;
   }).join('');
 }
 
@@ -1827,10 +2015,12 @@ function go(id) {
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   document.getElementById('s-'+id).classList.add('active');
-  const map = {hoy:'●',dashboard:'◈',habitos:'⬡',rutinas:'⊞',patrones:'◉',metas:'◎',diario:'✦',biblioteca:'▣'};
-  document.querySelectorAll('.nav-item').forEach(n=>{
-    if (n.textContent.trim().charAt(0) === map[id]) n.classList.add('active');
-  });
+  // Menú de 4 opciones: Metas, Diario completo y Biblioteca viven dentro de «Más».
+  const enMas = ['metas','diario','biblioteca'].includes(id);
+  document.querySelectorAll('[data-sec]').forEach(n => n.classList.toggle('active', n.dataset.sec === id || (enMas && n.dataset.sec === 'mas')));
+  const bm = document.getElementById('bmas'); if (bm) bm.classList.remove('open');
+  if (id !== 'hoy') sitNotaAbierta = null;
+  if (enMas) { const sm = document.getElementById('sbMas'); if (sm) sm.classList.add('open'); const c = document.getElementById('sbMasCar'); if (c) c.textContent = '▾'; }
   const renders = {hoy:rHoy, dashboard:rDash, habitos:rHabitos, rutinas:rRutinas, patrones:rPatrones, metas:rMetas, diario:rDiario, biblioteca:rBiblioteca};
   if (renders[id]) renders[id]();
   if (id === 'diario') prepararDiarioHoy();
@@ -1847,6 +2037,20 @@ function openM(id){
 
 }
 function closeM(id){document.getElementById(id).classList.remove('open');}
+
+// «Más» del menú: en la barra lateral despliega, en el celular abre un panel.
+function toggleMasSb() {
+  const sm = document.getElementById('sbMas'); const c = document.getElementById('sbMasCar');
+  const open = sm.classList.toggle('open'); if (c) c.textContent = open ? '▾' : '▸';
+}
+function toggleMasMovil(ev) {
+  if (ev) ev.stopPropagation();
+  document.getElementById('bmas').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+  const bm = document.getElementById('bmas');
+  if (bm && bm.classList.contains('open') && !bm.contains(e.target)) bm.classList.remove('open');
+});
 
 function toggleGuide(id) {
   const body = document.getElementById(id);
@@ -1991,6 +2195,7 @@ function editHabito(id) {
   document.getElementById('eh-anh').value = h.anhelo||'';
   document.getElementById('eh-acc').value = h.accion||'';
   document.getElementById('eh-rec').value = h.recompensa||'';
+  document.getElementById('eh-v2').value = h.version2min||'';
   // Días específicos
   const wrap = document.getElementById('eh-dias-wrap');
   wrap.style.display = (h.frecuencia==='consolidacion') ? 'block' : 'none';
@@ -2008,6 +2213,7 @@ function editHabito(id) {
 function saveEditHabito() {
   const id = document.getElementById('eh-id').value;
   const h = D.habitos.find(x=>x.id===id); if(!h) return;
+  const etapaAntes = etapaDe(h);
   h.nombre = document.getElementById('eh-nom').value.trim();
   h.categoria = document.getElementById('eh-cat').value;
   h.frecuencia = document.getElementById('eh-freq').value;
@@ -2020,7 +2226,9 @@ function saveEditHabito() {
   h.anhelo = document.getElementById('eh-anh').value.trim();
   h.accion = document.getElementById('eh-acc').value.trim();
   h.recompensa = document.getElementById('eh-rec').value.trim();
-  save(); closeM('mEditHabito'); rHabitos(); notif('⬡ Hábito actualizado');
+  h.version2min = document.getElementById('eh-v2').value.trim();
+  save(); closeM('mEditHabito'); renderActivo(); notif('⬡ Hábito actualizado');
+  if (h.frecuencia === 'consolidacion' && etapaAntes !== 'consolidacion') avisarLimite(h.id);
 }
 
 function saveHabito() {
@@ -2040,16 +2248,70 @@ function saveHabito() {
     anhelo:document.getElementById('h-anh').value.trim(),
     accion:document.getElementById('h-acc').value.trim(),
     recompensa:document.getElementById('h-rec').value.trim(),
+    version2min:document.getElementById('h-v2').value.trim(),
     racha:0, rachaMax:0, historial:{}, creado:hoy(),
     ia_analizado:false, ia_analisis:''
   });
+  const nuevoId = D.habitos[D.habitos.length-1].id;
   save(); closeM('mHabito');
-  ['h-nom','h-sen','h-anh','h-acc','h-rec'].forEach(id=>document.getElementById(id).value='');
+  ['h-nom','h-sen','h-v2','h-anh','h-acc','h-rec'].forEach(id=>document.getElementById(id).value='');
   tipoHabitoSelec='positivo';
   document.getElementById('h-freq-hint').style.display='none';
   document.getElementById('h-dias-wrap').style.display='none';
   ['pos','neu','neg'].forEach(t=>document.getElementById('tipo-'+t).classList.remove('btn-p'));
-  rHabitos(); notif('✦ Hábito creado');
+  renderActivo(); notif('✦ Hábito creado');
+  if (estado === 'consolidacion') avisarLimite(nuevoId);
+}
+
+// Crear un hábito con 3 campos: nombre, «después de…» y versión de 2 minutos.
+// El resto (categoría, etapa, tipo, anhelo, acción, recompensa) queda en «Más detalles».
+function abrirNuevoHabito() {
+  ['h-nom','h-sen','h-v2','h-anh','h-acc','h-rec'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  document.getElementById('h-freq').value = 'consolidacion'; onHabEstadoChange();
+  document.getElementById('h-nom-warn').style.display = 'none';
+  const m = document.getElementById('h-mas'); if (m) m.style.display = 'none';
+  const b = document.getElementById('h-mas-btn'); if (b) b.textContent = '▼ Más detalles';
+  openM('mHabito');
+  setTimeout(() => { const n = document.getElementById('h-nom'); if (n) n.focus(); }, 50);
+}
+function toggleMasHab() {
+  const m = document.getElementById('h-mas'), b = document.getElementById('h-mas-btn');
+  const abrir = m.style.display === 'none'; m.style.display = abrir ? 'block' : 'none';
+  b.textContent = abrir ? '▲ Menos detalles' : '▼ Más detalles';
+}
+
+// ─── Etapas: consolidación · arraigado · situacional · archivado ───
+// Se guarda en h.frecuencia (el campo que ya lee el tablero); «archivado» es un valor nuevo.
+const ETAPAS = [['consolidacion','🔥 Consolidación'],['arraigado','✅ Arraigado'],['situacional','⚡ Situacional'],['archivado','📦 Archivado']];
+const etapaDe = h => h.frecuencia || 'consolidacion';
+const enConsolidacion = () => D.habitos.filter(h => etapaDe(h) === 'consolidacion');
+function botonesEtapa(h) {
+  const e = etapaDe(h);
+  return `<div class="etapas">${ETAPAS.map(([v,l]) => `<button class="${v===e?'on':''}" onclick="event.stopPropagation();setEtapa('${h.id}','${v}')">${l}</button>`).join('')}</div>`;
+}
+function setEtapa(id, etapa, desdeLimite) {
+  const h = D.habitos.find(x => x.id === id); if (!h || etapaDe(h) === etapa) return;
+  h.frecuencia = etapa;
+  save(); renderActivo();
+  if (desdeLimite) { rLimite(); return; }
+  const nom = (ETAPAS.find(x => x[0] === etapa) || [,''])[1];
+  notif('Etapa: ' + nom);
+  if (etapa === 'consolidacion') avisarLimite(id);
+}
+// Límite suave: con 2 ya en consolidación, avisa y sugiere pasar uno a arraigado o archivarlo.
+function avisarLimite(idNuevo) {
+  const otros = enConsolidacion().filter(h => h.id !== idNuevo);
+  if (otros.length < 2) return;
+  rLimite(); openM('mLimite');
+}
+function rLimite() {
+  const lista = enConsolidacion();
+  document.getElementById('lim-txt').innerHTML = lista.length > 2
+    ? `Tienes <b>${lista.length} hábitos en consolidación</b>. Lo recomendable es trabajar 2 a la vez: así cada uno recibe tu atención y se instala de verdad. ¿Pasas alguno a arraigado (si ya te sale solo) o lo archivas por ahora? Su historial no se borra.`
+    : `Listo: quedan <b>${lista.length} en consolidación</b>.`;
+  document.getElementById('lim-lista').innerHTML = lista.map(h => `<div class="lim-it"><div class="n">${escH(h.nombre)}</div>
+    <button class="btn btn-g btn-sm" onclick="setEtapa('${h.id}','arraigado',true)">✅ Arraigado</button>
+    <button class="btn btn-g btn-sm" onclick="setEtapa('${h.id}','archivado',true)">📦 Archivar</button></div>`).join('');
 }
 
 function toggleHab(id, notaDia) {
@@ -2060,9 +2322,40 @@ function toggleHab(id, notaDia) {
   else {
     h.historial[d] = { cumplido:true, nota: notaDia||'' };
     h.racha = calcRacha(h);
-    if (h.racha > h.rachaMax) h.rachaMax = h.racha;
+    if (h.racha > (h.rachaMax||0)) h.rachaMax = h.racha;
   }
-  save(); rHabitos(); rDash();
+  save(); renderActivo();
+}
+
+// «Lo apliqué» (situacionales): un toque registra un acierto en el día, con la misma
+// estructura del historial: {cumplido:true, acierto:true, nota?}. Otro toque lo quita.
+function toggleAcierto(id) {
+  if (!primeraLectura) return;
+  const h = D.habitos.find(x=>x.id===id); if(!h) return;
+  if (!h.historial || typeof h.historial !== 'object') h.historial = {};
+  const d = hoy();
+  if (isDone(h, d)) { delete h.historial[d]; sitNotaAbierta = null; }
+  else { h.historial[d] = {cumplido:true, acierto:true}; sitNotaAbierta = id; notif('✓ Acierto registrado'); }
+  if (navigator.vibrate) try { navigator.vibrate(15); } catch(x) {}
+  save(); renderActivo();
+  if (sitNotaAbierta === id) { const i = document.getElementById('sitn-'+id); if (i) i.focus(); }
+}
+function guardarNotaAcierto(id) {
+  const h = D.habitos.find(x=>x.id===id); if(!h) return;
+  const r = h.historial && h.historial[hoy()]; if (!r || typeof r !== 'object') return;
+  const v = (document.getElementById('sitn-'+id)?.value || '').trim();
+  if ((r.nota || '') === v) { sitNotaAbierta = null; rHoy(); return; }
+  if (v) r.nota = v; else delete r.nota;
+  sitNotaAbierta = null; save(); renderActivo(); notif('Nota guardada');
+}
+// Aciertos: días con acierto en el historial más los registros antiguos (h.registros), sin repetir el día.
+function aciertos(h) {
+  const dias = new Set();
+  Object.keys(h.historial || {}).forEach(k => { if (isDone(h, k)) dias.add(k); });
+  (h.registros || []).forEach(r => { if (r && r.fecha) dias.add(r.fecha); });
+  const d30 = new Date(); d30.setHours(12,0,0,0); d30.setDate(d30.getDate()-29);
+  const desde = isoL(d30);
+  return {total: dias.size, mes: [...dias].filter(k => k >= desde).length};
 }
 
 function toggleNotaDash(id) {
@@ -2119,8 +2412,9 @@ function isDone(h, fecha) {
   return reg === true || (reg && reg.cumplido === true);
 }
 
-function calcRacha(h) {
-  let r=0, f=new Date();
+// desde (opcional): Date desde la que se cuenta hacia atrás; por defecto, hoy.
+function calcRacha(h, desde) {
+  let r=0, f=desde ? new Date(desde) : new Date();
   const dias = h.diasEspecificos||[];
   while(true){
     const k=f.getFullYear()+'-'+String(f.getMonth()+1).padStart(2,'0')+'-'+String(f.getDate()).padStart(2,'0');
@@ -2153,7 +2447,7 @@ function toggleHDet(id) {
   const el=document.getElementById('hdet-'+id); if(!el) return;
   el.classList.toggle('open');
   const btn=document.getElementById('hexp-'+id);
-  if(btn) btn.textContent = el.classList.contains('open')?'▲ Ocultar detalle':'▼ Ver detalle completo';
+  if(btn) btn.textContent = el.classList.contains('open')?'▲ Menos detalles':'▼ Más detalles';
 }
 
 function fHab(f,btn) {
@@ -2162,6 +2456,12 @@ function fHab(f,btn) {
   btn.classList.add('active'); rHabitos();
 }
 
+// Racha (consolidación y demás) o contador de aciertos (situacionales) en la tarjeta del hábito.
+function marcadorHab(h) {
+  if (h.frecuencia === 'situacional') { const a = aciertos(h); return '✓' + a.total + '<div class="hst-sub">' + a.mes + ' en 30 d</div>'; }
+  const ay = new Date(); ay.setHours(12,0,0,0); ay.setDate(ay.getDate()-1);
+  return '🔥' + (isDone(h, hoy()) ? calcRacha(h) : calcRacha(h, ay));
+}
 function rHabitos() {
   rWeekStrip();
   const lista=document.getElementById('hab-list');
@@ -2169,6 +2469,8 @@ function rHabitos() {
   if(fHabF==='consolidacion') hab=hab.filter(h=>h.frecuencia==='consolidacion');
   else if(fHabF==='situacional') hab=hab.filter(h=>h.frecuencia==='situacional');
   else if(fHabF==='arraigado') hab=hab.filter(h=>h.frecuencia==='arraigado');
+  else if(fHabF==='archivado') hab=hab.filter(h=>h.frecuencia==='archivado');
+  else hab=hab.filter(h=>h.frecuencia!=='archivado'); // «Todos» no muestra los archivados
   // compatibilidad con datos viejos
   hab = hab.map(h=>({...h, frecuencia: h.frecuencia||'consolidacion'}));
   if(!hab.length){
@@ -2200,19 +2502,19 @@ function rHabitos() {
 
     return `
     <div class="habit-item ${h.tipo==='negativo'?'':''}">
-      <div class="hcheck ${done?'done':''}" onclick="toggleHab('${h.id}')">${done?'✓':''}</div>
+      <div class="hcheck ${done?'done':''}" onclick="${h.frecuencia==='situacional'?'toggleAcierto':'toggleHab'}('${h.id}')" title="${h.frecuencia==='situacional'?'Lo apliqué hoy':'Hecho hoy'}">${done?'✓':''}</div>
       <div class="hinfo">
         <div class="hname" style="${done?'opacity:.45':''}">${h.nombre}</div>
-        <div class="hmeta">${h.senal?'🔔 '+h.senal:''}</div>
-        <div class="hbadges">
-          <span class="badge b-${h.tipo}">${h.tipo}</span>
-          <span class="badge b-${h.categoria}">${h.categoria}</span>
-          <span class="badge" style="background:#b8935a;color:#111a14;font-size:9px">${h.frecuencia==='consolidacion'?'🔥 consolidación':h.frecuencia==='arraigado'?'✅ arraigado':'⚡ situacional'}</span>
-          ${iaBadge}
-        </div>
+        <div class="hmeta">${h.senal?'🔔 '+h.senal:''}${h.version2min?(h.senal?' · ':'')+'⏱ 2 min: '+escH(h.version2min):''}</div>
+        ${botonesEtapa(h)}
         <div class="wdots">${wdots}</div>
-        <button class="expand-btn" id="hexp-${h.id}" onclick="toggleHDet('${h.id}')">▼ Ver detalle completo</button>
+        <button class="expand-btn" id="hexp-${h.id}" onclick="toggleHDet('${h.id}')">▼ Más detalles</button>
         <div class="hdetail" id="hdet-${h.id}">
+          <div class="hbadges" style="margin-bottom:8px">
+            <span class="badge b-${h.tipo}">${h.tipo}</span>
+            <span class="badge b-${h.categoria}">${h.categoria}</span>
+            ${iaBadge}
+          </div>
           <div class="cue-grid">
             <div class="cue-box"><div class="cue-ico">🔔</div><div class="cue-lbl">Señal</div><div class="cue-val">${h.senal||'—'}</div></div>
             <div class="cue-box"><div class="cue-ico">💭</div><div class="cue-lbl">Anhelo</div><div class="cue-val">${h.anhelo||'—'}</div></div>
@@ -2232,7 +2534,7 @@ function rHabitos() {
           </div>
         </div>
       </div>
-      <div class="hstreak">🔥${h.racha}</div>
+      <div class="hstreak">${marcadorHab(h)}</div>
     </div>`;
   }).join('');
 }

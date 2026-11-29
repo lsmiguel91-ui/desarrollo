@@ -4,7 +4,7 @@ App de desarrollo personal: registro del ánimo en 10 segundos, diario mental, h
 detector de patrones, metas y biblioteca. Un solo archivo HTML sincronizado con Google
 Drive vía Apps Script, publicado como PWA.
 
-Última publicación: **App actualizada 29-nov-2026** (interno v2)
+Última publicación: **App actualizada 29-nov-2026** (interno v3)
 
 > **El repositorio es público.** Aquí no van ids de archivos, la URL del Apps Script, cifras
 > ni datos del usuario (hábitos, metas, libros, textos del diario, patrones, estado personal).
@@ -61,7 +61,8 @@ publica ni va en un commit. El enlace admite además `&nombre=<nombre>` para el 
 8. **Las correcciones de datos se hacen con una migración dentro de la app, con bandera**
    (`D._migXxx`) que llama a `save()`. Nunca editar `lm_desarrollo.json` por debajo.
 9. **El esquema no se rompe:** el tablero de la oficina lee `diario[].fecha`,
-   `diario[].humor` (1–5), `habitos`, `metas`, `biblioteca`, `patrones` y `_savedAt`.
+   `diario[].humor` (1–5), `habitos` (`historial`, `racha`, `rachaMax`, `frecuencia`), `metas`,
+   `biblioteca`, `patrones` y `_savedAt`. Lo nuevo se agrega; nada se renombra.
 10. Antes de escribir un mecanismo nuevo (sincronización, caché, gráficos), mirar cómo lo
     resuelven Coach o Finanzas, que ya funcionan, y replicarlo.
 
@@ -78,6 +79,10 @@ publica ni va en un commit. El enlace admite además `&nombre=<nombre>` para el 
 - **Secciones:** `div.section` con ids `s-hoy` (pantalla de inicio), `s-dashboard`,
   `s-habitos`, `s-metas`, `s-diario`, `s-biblioteca`, `s-rutinas`, `s-patrones`. Navegación
   con `go()`; `renderActivo()` vuelve a dibujar la sección abierta.
+- **Menú (desde v3): 4 opciones** · Hoy · Hábitos · Patrones · Más (Metas, Diario completo,
+  Biblioteca). Barra lateral en escritorio (`.nav-item[data-sec]`, «Más» despliega `#sbMas`) y
+  barra inferior en el celular (`#bnav`, «Más» abre `#bmas`). `go()` marca activo por `data-sec`.
+  Rutinas y Dashboard salieron del menú; su código, sus secciones y sus datos siguen.
 - **Render por módulo:** `rHoy`, `rDash`, `rHabitos`, `rMetas`, `rDiario`, `rBiblioteca`,
   `rRutinas`, `rPatrones`, `rRecom`.
 - **Accesos directos:** `?registro` o `#hoy` abren el registro de 10 segundos (lo usa el botón
@@ -93,6 +98,8 @@ sincronizar(): una a la vez (si llega otra, se repite al terminar)
      borrado en un lado → se borra (en el diario, solo si está en D._borrados)
      sin dp_base (equipo nuevo) → manda Drive y se agregan solo los creados aquí
      dos entradas del diario con la misma fecha → se combinan en una
+     hábito que cambió en los dos equipos (v3) → fusionarHabito(): campo por campo y el
+       historial fecha por fecha; la racha se recalcula. Ninguna marca se pierde
   3. si el resultado difiere de Drive, lo sube (?action=save) y exige {saved:true}
   4. dp_base = lo subido; si nadie editó mientras tanto, dp_pend=0; renderActivo() si cambió algo
 Freno: no sube si el resultado borra más de la mitad de lo que hay en Drive.
@@ -111,6 +118,13 @@ El registro de hoy no se puede tocar hasta terminar la primera lectura de Drive.
 - `saveEditPatron` → el campo correcto es `p.habito_vinculado` (no `habito_id`).
 - `registrarHumor(v)` → registro rápido: crea o actualiza la entrada de hoy.
 - `rachaDiario()` → días seguidos con registro (cuenta desde hoy o, si hoy aún no, desde ayer).
+- `calcRacha(h, desde?)` → `desde` opcional; Hoy muestra la racha que viene de ayer si hoy aún
+  no se marca (`marcadorHab`).
+- `rHoyHabitos()` → hábitos de un toque en Hoy (`marcarHabHoy`, `toggleAcierto`,
+  `guardarNotaAcierto`); bloqueados hasta la primera lectura de Drive, igual que las caritas.
+- `aciertos(h)` → días con acierto (historial + `registros` antiguos, sin repetir el día): total y
+  últimos 30 días.
+- `setEtapa(id, etapa)` / `avisarLimite()` / `rLimite()` → etapa de un toque y límite suave.
 
 ---
 
@@ -134,8 +148,21 @@ seguidos», sin culpa. Debajo, «Pasó algo importante» abre el diario completo
 **Hábitos.** Nombre en positivo: describe la conducta a instalar. Tipo Positivo = conducta
 deseada; tipo Negativo = conducta a eliminar, y el campo Acción es el reemplazo concreto. Aviso
 amarillo (sin bloquear) si el nombre empieza con «no / dejar / evitar / nunca». Señal, Anhelo,
-Acción y Recompensa siempre concretos. Frecuencias: **consolidación** (dashboard con racha,
-admite días específicos), **arraigado**, **situacional** (sin racha; «Oportunidades del día»).
+Acción y Recompensa siempre concretos. Etapas (campo `frecuencia`): **consolidación** (racha,
+admite días específicos), **arraigado**, **situacional** (contador de aciertos, sin racha) y
+**archivado** (desde v3; no se muestra en Hoy ni en «Todos», su historial queda).
+- **Crear (v3):** 3 campos a la vista: nombre, «Después de…» (= `senal`) y «Versión de 2
+  minutos» (`version2min`, campo nuevo). Categoría, etapa, días, tipo, anhelo, acción y
+  recompensa quedan plegados en «Más detalles».
+- **Hoy (v3):** debajo del ánimo, los hábitos en consolidación con botón de un toque
+  (`historial[fecha] = {cumplido:true, nota:''}` y `toggleHab`) y racha; aviso «nunca fallar dos
+  veces» si la vez anterior que tocaba no se marcó. Situacionales con «Lo apliqué»:
+  `historial[fecha] = {cumplido:true, acierto:true, nota?}` (nota opcional de una línea), con
+  contador de aciertos (total y últimos 30 días). Los `registros` viejos de situacionales cuentan.
+- **Etapa de un toque** en cada tarjeta de Hábitos. **Límite suave de 2 en consolidación:** al
+  crear o pasar uno a consolidación con 2 ya activos, avisa (`mLimite`) y sugiere pasar alguno a
+  arraigado o archivarlo. No bloquea ni cambia nada solo.
+- Los botones de IA por hábito quedan dentro de «Más detalles» de la tarjeta.
 
 **Metas.** Verbo en presente + qué + cuánto + cuándo. Se miden por hitos; los de los próximos
 7 días aparecen en el dashboard (rojo si es hoy o mañana).
@@ -152,7 +179,8 @@ bloque → 4–6 observaciones → analizar (con el análisis anterior como cont
 análisis → crear un hábito si corresponde. Diario = evento con disparador conocido; Patrones =
 acumular repeticiones para descubrirlo.
 
-**Dashboard.** Saludo según la hora (con el nombre de `dp_nombre`, si está); hábitos en
+**Dashboard** (fuera del menú desde v3; lo útil está en Hoy: ánimo de la semana con caritas y
+promedio, y los hábitos). Saludo según la hora (con el nombre de `dp_nombre`, si está); hábitos en
 consolidación; hitos de la semana; «Análisis IA General» cruza Patrones + Diario.
 
 **Biblioteca, JSON de libros.** Campos `titulo, autor, categoria, fecha_lectura, estado,
@@ -198,6 +226,14 @@ hábitos, metas, diario, biblioteca y patrones antes y después. Así se probó 
 | 4 iteraciones subiendo el brillo | No se buscó la causa raíz | Parar a los 2 intentos |
 
 ---
+
+## Historial de versiones
+
+| Versión | Fecha | Qué cambió |
+|---|---|---|
+| v1 | 29-nov-2026 | Publicada como PWA; registro de 10 segundos; sincronización de tres vías por elemento |
+| v2 | 29-nov-2026 | Fechas locales en la exportación del diario y en la semana de Hábitos |
+| v3 | 29-nov-2026 | «Hoy como única puerta»: hábitos de un toque y «Lo apliqué» en Hoy, crear hábito con 3 campos, etapa de un toque (con «archivado»), límite suave de 2 en consolidación, menú de 4 opciones (Rutinas y Dashboard fuera del menú), combinación de hábitos campo por campo e historial por fecha |
 
 ## Pendientes de la app
 
