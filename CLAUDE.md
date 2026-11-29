@@ -4,7 +4,7 @@ App de desarrollo personal: registro del ánimo en 10 segundos, diario mental, h
 detector de patrones, metas y biblioteca. Un solo archivo HTML sincronizado con Google
 Drive vía Apps Script, publicado como PWA.
 
-Última publicación: **App actualizada 29-nov-2026** (interno v4)
+Última publicación: **App actualizada 29-nov-2026** (interno v5)
 
 > **El repositorio es público.** Aquí no van ids de archivos, la URL del Apps Script, cifras
 > ni datos del usuario (hábitos, metas, libros, textos del diario, patrones, estado personal).
@@ -219,9 +219,13 @@ dentro de los strings (usar `<br>`); validar con `json.loads()`. Entregarlo como
 La exportación para análisis usa `D.perfil` si existe en los datos; el perfil nunca va en el código.
 
 **UI.** Cambios de paleta: presentar 4 opciones con vista previa y esperar la elección. La
-paleta vive en `:root` de `index.html`. La app declara `color-scheme: dark`, así el modo oscuro
-de Samsung Internet no la vuelve a oscurecer; si aun así se ve azul marino, es el modo oscuro
-del sistema, no el código.
+paleta vive en `:root` de `index.html` (desde v5): oscuro por defecto y claro con
+`prefers-color-scheme: light`; la app declara `color-scheme: light dark` y sigue el tema del
+celular. Tokens: `--gold` = acento principal (ámbar: botón primario, ítem activo, selección),
+`--green` = hecho / «Lo apliqué» / ✓, `--danger` = «No lo apliqué» y errores, `--on-accent` =
+texto sobre botones de color, `--c-h4`/`--c-h2` = ánimo 4 y 2. **Nada de colores fijos** en CSS,
+HTML ni JS: todo con `var(--…)` o `color-mix(in srgb,var(--…) N%,transparent)`. El texto normal
+debe dar 4.5:1 en los dos temas.
 
 ---
 
@@ -264,6 +268,7 @@ hábitos, metas, diario, biblioteca y patrones antes y después. Así se probó 
 | v2 | 29-nov-2026 | Fechas locales en la exportación del diario y en la semana de Hábitos |
 | v3 | 29-nov-2026 | «Hoy como única puerta»: hábitos de un toque y «Lo apliqué» en Hoy, crear hábito con 3 campos, etapa de un toque (con «archivado»), límite suave de 2 en consolidación, menú de 4 opciones (Rutinas y Dashboard fuera del menú), combinación de hábitos campo por campo e historial por fecha |
 | v4 | 29-nov-2026 | Situacionales con «Lo apliqué» / «No lo apliqué» y tasa de 30 días (sin racha); hoja de 3 toques (dónde, cómo estabas, qué lo disparó); Patrones como lista de lo registrado y lo antiguo plegado; exportación a «Más» como opción avanzada; registros combinados por ts; migración única de etapas con bandera `_migraciones` |
+| v5 | 29-nov-2026 | Imagen nueva: paleta grafito y ámbar con tema oscuro y claro según el celular, contraste 4.5:1, colores fijos pasados a variables, íconos regenerados |
 
 ## Pendientes de la app
 
