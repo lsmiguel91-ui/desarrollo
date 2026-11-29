@@ -4,12 +4,14 @@ App de desarrollo personal: registro del ánimo en 10 segundos, diario mental, h
 detector de patrones, metas y biblioteca. Un solo archivo HTML sincronizado con Google
 Drive vía Apps Script, publicado como PWA.
 
-Última publicación: **App actualizada 29-nov-2026** (interno v1)
+Última publicación: **App actualizada 29-nov-2026** (interno v2)
 
 > **El repositorio es público.** Aquí no van ids de archivos, la URL del Apps Script, cifras
 > ni datos del usuario (hábitos, metas, libros, textos del diario, patrones, estado personal).
-> Todo eso vive en sus datos de Drive y en su archivo privado `DP_LM.md` (OneDrive de la PC;
-> la oficina personal sabe dónde está). Leerlo al empezar si la sesión corre en la PC.
+> Todo eso vive en sus datos de Drive y en el archivo privado de Drive
+> `desarrollo_privado_AAAA-MM-DD.md` (carpeta «Desarrollo personal», el más reciente): ids,
+> URL del Apps Script y datos técnicos; leerlo al empezar. El estado personal para la mentoría
+> sigue fuera de Drive, en el contexto privado de la PC (la oficina personal sabe dónde está).
 
 ---
 
@@ -186,7 +188,7 @@ hábitos, metas, diario, biblioteca y patrones antes y después. Así se probó 
 | JSON inválido al copiar en el móvil | Los `\n` se corrompen | `<br>` + entregar como archivo |
 | JSON de libro no parsea | Atributos HTML con comillas dobles | Comillas simples |
 | Círculos de consolidación marcados solos | `!!{cumplido:false}` es truthy | `isDone()` |
-| Hábitos marcados con fecha del día siguiente | `toISOString()` usa UTC | Fecha local en `hoy()` y `calcRacha()` |
+| Hábitos marcados con fecha del día siguiente | `toISOString()` usa UTC | Fecha local en `hoy()` y `calcRacha()`; desde v2 también en los puntos de la semana de Hábitos y en la exportación del diario por período (`isoL()`, comparación de textos `AAAA-MM-DD`) |
 | La racha volvía a 0 al marcar | Drive pisaba el save recién hecho | Desde v1: leer, combinar y recién subir |
 | Drive no detectaba cambios del historial | Sincronización por conteo de registros | Timestamp `_savedAt` + combinación |
 | Al cargar de Drive el módulo abierto quedaba viejo | `driveLoad()` buscaba `.page.active` con ids `pDash…` | `renderActivo()` con `.section.active` (v1) |
@@ -201,8 +203,6 @@ hábitos, metas, diario, biblioteca y patrones antes y después. Así se probó 
 
 - Tooltips contextuales con `?`; pistas dinámicas según el tipo de hábito; panel de
   orientación plegable en cada módulo; placeholders que guíen; guía de formulación de metas.
-- `confirmarExportarDiario` filtra con `new Date(d.fecha)` y `toISOString()`: corregir a fecha
-  local cuando se toque esa función.
 
 ## Dónde se trabaja
 
